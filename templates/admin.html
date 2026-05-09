@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin / pipeline status</h1>
+
+<h2>DB counts</h2>
+<table>
+  <tr><th>CUSTOMER rows</th><td>{{ n_customers }}</td></tr>
+  <tr><th>CUSTOMER_HEALTH_SIGNAL rows</th><td>{{ n_signals }}</td></tr>
+  <tr><th>QUOTE rows</th><td>{{ n_quotes }}</td></tr>
+</table>
+
+<h2>Retrain state</h2>
+<table>
+  <tr><th>Model version</th><td>{{ state.model_version }}</td></tr>
+  <tr><th>Last trained at</th><td>{{ state.last_train_at or "-" }}</td></tr>
+  <tr><th>Rows at last train</th><td>{{ state.last_train_row_count }}</td></tr>
+  <tr><th>Unstructured rows now</th><td>{{ state.current_row_count }}</td></tr>
+  <tr><th>Delta since last train</th><td>{{ state.delta_since_train }}</td></tr>
+  <tr><th>Auto-trigger threshold</th><td>{{ state.threshold }}</td></tr>
+  <tr><th>Retrain in progress?</th><td>{{ state.running }}</td></tr>
+</table>
+
+<form method="POST" action="{{ url_for('main.admin_retrain') }}"
+      style="margin-top:1.2em">
+  <button type="submit">Force retrain now</button>
+</form>
+
+<p class="muted" style="margin-top:1em">
+  Auto-retrain fires when delta &ge; threshold. Training runs in a background
+  thread; the model pickle is hot-swapped when training succeeds.
+</p>
+{% endblock %}

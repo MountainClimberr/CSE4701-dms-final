@@ -1,0 +1,94 @@
+{
+  "n_train": 202944,
+  "n_test": 50736,
+  "n_features": 21,
+  "feature_names": [
+    "HighBP",
+    "HighChol",
+    "CholCheck",
+    "BMI",
+    "Smoker",
+    "Stroke",
+    "HeartDiseaseorAttack",
+    "PhysActivity",
+    "Fruits",
+    "Veggies",
+    "HvyAlcoholConsump",
+    "AnyHealthcare",
+    "NoDocbcCost",
+    "GenHlth",
+    "MentHlth",
+    "PhysHlth",
+    "DiffWalk",
+    "Sex",
+    "Age",
+    "Education",
+    "Income"
+  ],
+  "positive_rate_train": 0.1576,
+  "positive_rate_test": 0.1576,
+  "accuracy": 0.7305,
+  "precision": 0.3411,
+  "recall": 0.762,
+  "f1": 0.4712,
+  "roc_auc": 0.8177,
+  "confusion_matrix": [
+    [
+      30972,
+      11769
+    ],
+    [
+      1903,
+      6092
+    ]
+  ],
+  "top_features": [
+    {
+      "feature": "GenHlth",
+      "coef": 0.5354
+    },
+    {
+      "feature": "BMI",
+      "coef": 0.449
+    },
+    {
+      "feature": "Age",
+      "coef": 0.4163
+    },
+    {
+      "feature": "HighBP",
+      "coef": 0.3376
+    },
+    {
+      "feature": "HighChol",
+      "coef": 0.2834
+    },
+    {
+      "feature": "CholCheck",
+      "coef": 0.2064
+    },
+    {
+      "feature": "HvyAlcoholConsump",
+      "coef": -0.1368
+    },
+    {
+      "feature": "Income",
+      "coef": -0.1239
+    },
+    {
+      "feature": "Sex",
+      "coef": 0.1161
+    },
+    {
+      "feature": "HeartDiseaseorAttack",
+      "coef": 0.0706
+    }
+  ],
+  "training_loss_final": 0.5263,
+  "hyperparameters": {
+    "lr": 0.1,
+    "iters": 1500,
+    "l2": 0.01,
+    "class_weight": "balanced"
+  }
+}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Request a quote</h1>
+<form method="POST">
+  <h2>Customer</h2>
+  <label>First name <input name="first_name" required></label>
+  <label>Last name  <input name="last_name" required></label>
+  <label>DOB        <input name="dob" type="date" required></label>
+  <label>Sex
+    <select name="sex"><option value="F">F</option><option value="M">M</option></select>
+  </label>
+  <label>Postal code <input name="postal_code" maxlength="10" required></label>
+
+  <h2>Product</h2>
+  <label>Product
+    <select name="product_id" required>
+      {% for p in products %}
+        <option value="{{ p.product_id }}">{{ p.product_code }} - {{ p.product_name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <h2>Health survey (BRFSS features)</h2>
+  <p class="muted">Numeric values matching the BRFSS 2015 codebook.
+  Sample defaults below give roughly mean-population values.</p>
+  <div class="feature-grid">
+  {% set defaults = {
+    "HighBP":0,"HighChol":0,"CholCheck":1,"BMI":27,"Smoker":0,"Stroke":0,
+    "HeartDiseaseorAttack":0,"PhysActivity":1,"Fruits":1,"Veggies":1,
+    "HvyAlcoholConsump":0,"AnyHealthcare":1,"NoDocbcCost":0,"GenHlth":3,
+    "MentHlth":0,"PhysHlth":0,"DiffWalk":0,"Sex":0,"Age":7,"Education":5,
+    "Income":6
+  } %}
+  {% for f in feature_order %}
+    <label>{{ f }}
+      <input name="{{ f }}" type="number" step="any"
+             value="{{ defaults[f] }}" required></label>
+  {% endfor %}
+  </div>
+
+  <button type="submit">Compute quote</button>
+</form>
+{% endb

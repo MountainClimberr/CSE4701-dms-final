@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Quote ready</h1>
+
+<table>
+<tr><th>Customer</th><td>{{ result.customer }}</td></tr>
+<tr><th>Quote ID</th><td><code>{{ result.quote_id }}</code></td></tr>
+<tr><th>Quote date</th><td>{{ result.quote_date }}</td></tr>
+<tr><th>Product</th><td><code>{{ result.product_id }}</code></td></tr>
+<tr><th>Rate book</th><td><code>{{ result.rate_book }}</code></td></tr>
+<tr><th>Base rate</th><td>${{ "%.2f"|format(result.base_rate) }}</td></tr>
+<tr><th>Risk score</th>
+    <td>{{ "%.4f"|format(result.risk_prob) }}
+        <span class="pill pill-{{ result.risk_band }}">{{ result.risk_band }}</span></td></tr>
+<tr><th>Model version</th><td>{{ result.model_ver }}</td></tr>
+<tr><th>Estimated annual premium</th>
+    <td><b>${{ "%.2f"|format(result.premium) }}</b></td></tr>
+</table>
+
+<p style="margin-top:1.5em">
+  <a href="{{ url_for('main.quote') }}"><button>Another quote</button></a>
+  <a href="{{ url_for('main.home')  }}"><button style="background:#666">Home</button></a>
+</p>
+{% endblock %}
